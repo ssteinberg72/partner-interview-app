@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+choose_available_port() {
+  local requested_port="$1"
+  local label="$2"
+  local candidate="$requested_port"
+
+  while ! ruby -rsocket -e "TCPServer.new('127.0.0.1', ${candidate}).close" >/dev/null 2>&1; do
+    candidate=$((candidate + 1))
+  done
+
+  if [ "$candidate" != "$requested_port" ]; then
+    echo "${label} port ${requested_port} is in use; using ${candidate} instead." >&2
+  fi
+
+  echo "$candidate"
+}
+
+export PORT="$(choose_available_port "${PORT:-3000}" "Rails")"
+export VITE_RUBY_PORT="$(choose_available_port "${VITE_RUBY_PORT:-3036}" "Vite")"
+
+if command -v overmind >/dev/null 2>&1; then
+  exec overmind start -f Procfile.dev "$@"
+fi
+
+if command -v hivemind >/dev/null 2>&1; then
+  exec hivemind Procfile.dev "$@"
+fi
+
+if command -v foreman >/dev/null 2>&1; then
+  exec foreman start -f Procfile.dev "$@"
+fi
+
+echo "No Procfile manager found."
+echo "Install one of: overmind, hivemind, or foreman."
+echo "Quick option: RBENV_VERSION=3.4.9 gem install foreman"
+exit 1

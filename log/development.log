@@ -1,0 +1,585 @@
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "projects" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "projects" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "client_name" varchar NOT NULL, "created_at" datetime(6) NOT NULL, "name" varchar NOT NULL, "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "service_types" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "service_types" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "active" boolean DEFAULT TRUE NOT NULL, "code" varchar NOT NULL, "created_at" datetime(6) NOT NULL, "description" text, "name" varchar NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_service_types_on_code" ON "service_types" ("code") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aproject_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_service_type_id" ON "aproject_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_project_id" ON "aproject_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "aproject_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_915b209426"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "project_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aproject_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_service_type_id" ON "aproject_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_project_id" ON "aproject_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "aproject_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_915b209426"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+, CONSTRAINT "fk_rails_cbf8dca76b"
+FOREIGN KEY ("service_type_id")
+  REFERENCES "service_types" ("id")
+) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "project_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20260407100000) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-04-22 16:46:24.390875', '2026-04-22 16:46:24.390876') RETURNING "key" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', 'bfd51b7ec156f0c4d438b6d52c4d1a4388582acc', '2026-04-22 16:46:24.392456', '2026-04-22 16:46:24.392456') RETURNING "key" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mDROP TABLE IF EXISTS "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "projects" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "projects" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "client_name" varchar NOT NULL, "created_at" datetime(6) NOT NULL, "name" varchar NOT NULL, "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "service_types" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "service_types" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "active" boolean DEFAULT TRUE NOT NULL, "code" varchar NOT NULL, "created_at" datetime(6) NOT NULL, "description" text, "name" varchar NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_service_types_on_code" ON "service_types" ("code") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mPRAGMA foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aproject_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_service_type_id" ON "aproject_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_project_id" ON "aproject_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[32mINSERT INTO "aproject_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_915b209426"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "project_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aproject_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_service_type_id" ON "aproject_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_project_id" ON "aproject_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "aproject_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_915b209426"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+, CONSTRAINT "fk_rails_cbf8dca76b"
+FOREIGN KEY ("service_type_id")
+  REFERENCES "service_types" ("id")
+) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "project_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (1.6ms)[0m  [1m[35mDROP TABLE IF EXISTS "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "projects" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "projects" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "client_name" varchar NOT NULL, "created_at" datetime(6) NOT NULL, "name" varchar NOT NULL, "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "service_types" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "service_types" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "active" boolean DEFAULT TRUE NOT NULL, "code" varchar NOT NULL, "created_at" datetime(6) NOT NULL, "description" text, "name" varchar NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_service_types_on_code" ON "service_types" ("code") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aproject_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_service_type_id" ON "aproject_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_project_id" ON "aproject_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "aproject_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_915b209426"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "project_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aproject_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_service_type_id" ON "aproject_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_project_id" ON "aproject_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "aproject_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_915b209426"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+, CONSTRAINT "fk_rails_cbf8dca76b"
+FOREIGN KEY ("service_type_id")
+  REFERENCES "service_types" ("id")
+) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "project_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Update (0.0ms)[0m  [1m[33mUPDATE "ar_internal_metadata" SET "value" = 'development', "updated_at" = '2026-04-22 16:48:56.149217' WHERE "ar_internal_metadata"."key" = 'environment' /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Update (0.0ms)[0m  [1m[33mUPDATE "ar_internal_metadata" SET "value" = 'test', "updated_at" = '2026-04-22 16:48:56.150426' WHERE "ar_internal_metadata"."key" = 'environment' /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', 'bfd51b7ec156f0c4d438b6d52c4d1a4388582acc', '2026-04-22 16:48:56.152295', '2026-04-22 16:48:56.152297') RETURNING "key" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Load (0.1ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."code" = 'PHASE_I_ESA' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Create (0.8ms)[0m  [1m[32mINSERT INTO "service_types" ("active", "code", "created_at", "description", "name", "updated_at") VALUES (TRUE, 'PHASE_I_ESA', '2026-04-22 16:48:56.171347', 'Initial environmental site assessment.', 'Phase I ESA', '2026-04-22 16:48:56.171347') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Load (0.0ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."code" = 'DEBT_PCA' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Create (0.7ms)[0m  [1m[32mINSERT INTO "service_types" ("active", "code", "created_at", "description", "name", "updated_at") VALUES (TRUE, 'DEBT_PCA', '2026-04-22 16:48:56.174417', 'Property condition assessment for debt underwriting.', 'Debt PCA', '2026-04-22 16:48:56.174417') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Load (0.0ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."code" = 'RADON_SCREENING' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Create (0.7ms)[0m  [1m[32mINSERT INTO "service_types" ("active", "code", "created_at", "description", "name", "updated_at") VALUES (TRUE, 'RADON_SCREENING', '2026-04-22 16:48:56.177244', 'Baseline radon testing and reporting.', 'Radon Screening', '2026-04-22 16:48:56.177244') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Load (0.0ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."code" = 'ENERGY_SURVEY' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Create (0.7ms)[0m  [1m[32mINSERT INTO "service_types" ("active", "code", "created_at", "description", "name", "updated_at") VALUES (TRUE, 'ENERGY_SURVEY', '2026-04-22 16:48:56.179662', 'Energy usage and efficiency review.', 'Energy Survey', '2026-04-22 16:48:56.179662') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Load (0.0ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."code" = 'LEAD_PAINT_REVIEW' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Create (0.7ms)[0m  [1m[32mINSERT INTO "service_types" ("active", "code", "created_at", "description", "name", "updated_at") VALUES (TRUE, 'LEAD_PAINT_REVIEW', '2026-04-22 16:48:56.184430', 'Lead paint records review and visual screening.', 'Lead Paint Review', '2026-04-22 16:48:56.184430') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Load (0.0ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."code" = 'MOLD_RISK_ASSESSMENT' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Create (0.6ms)[0m  [1m[32mINSERT INTO "service_types" ("active", "code", "created_at", "description", "name", "updated_at") VALUES (TRUE, 'MOLD_RISK_ASSESSMENT', '2026-04-22 16:48:56.187194', 'Moisture and mold risk assessment.', 'Mold Risk Assessment', '2026-04-22 16:48:56.187194') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."name" = 'Maple Grove Apartments Due Diligence' AND "projects"."client_name" = 'Acme Capital Partners' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProject Create (0.6ms)[0m  [1m[32mINSERT INTO "projects" ("client_name", "created_at", "name", "status", "updated_at") VALUES ('Acme Capital Partners', '2026-04-22 16:48:56.194041', 'Maple Grove Apartments Due Diligence', 1, '2026-04-22 16:48:56.194041') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."name" = 'Riverfront Office Acquisition Review' AND "projects"."client_name" = 'North Peak Lending' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProject Create (0.6ms)[0m  [1m[32mINSERT INTO "projects" ("client_name", "created_at", "name", "status", "updated_at") VALUES ('North Peak Lending', '2026-04-22 16:48:56.196745', 'Riverfront Office Acquisition Review', 0, '2026-04-22 16:48:56.196745') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."name" = 'Pine Ridge Portfolio Compliance Closeout' AND "projects"."client_name" = 'Summit Housing Group' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProject Create (2.6ms)[0m  [1m[32mINSERT INTO "projects" ("client_name", "created_at", "name", "status", "updated_at") VALUES ('Summit Housing Group', '2026-04-22 16:48:56.198863', 'Pine Ridge Portfolio Compliance Closeout', 2, '2026-04-22 16:48:56.198863') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Load (0.3ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 1 AND "project_services"."service_type_id" = 1 LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Create (0.8ms)[0m  [1m[32mINSERT INTO "project_services" ("completed_at", "created_at", "position", "project_id", "service_type_id", "started_at", "status", "updated_at") VALUES ('2026-04-15 16:48:56.202486', '2026-04-22 16:48:56.212367', 1, 1, 1, '2026-04-08 16:48:56.202426', 2, '2026-04-22 16:48:56.212367') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Load (0.2ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 1 AND "project_services"."service_type_id" = 2 LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Create (0.7ms)[0m  [1m[32mINSERT INTO "project_services" ("completed_at", "created_at", "position", "project_id", "service_type_id", "started_at", "status", "updated_at") VALUES (NULL, '2026-04-22 16:48:56.215685', 2, 1, 2, '2026-04-19 16:48:56.202503', 1, '2026-04-22 16:48:56.215685') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 1 AND "project_services"."service_type_id" = 3 LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Create (0.8ms)[0m  [1m[32mINSERT INTO "project_services" ("completed_at", "created_at", "position", "project_id", "service_type_id", "started_at", "status", "updated_at") VALUES (NULL, '2026-04-22 16:48:56.218645', 3, 1, 3, NULL, 0, '2026-04-22 16:48:56.218645') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Load (0.0ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 2 AND "project_services"."service_type_id" = 4 LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Create (0.6ms)[0m  [1m[32mINSERT INTO "project_services" ("completed_at", "created_at", "position", "project_id", "service_type_id", "started_at", "status", "updated_at") VALUES (NULL, '2026-04-22 16:48:56.221234', 1, 2, 4, '2026-04-21 16:48:56.202516', 1, '2026-04-22 16:48:56.221234') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 3 AND "project_services"."service_type_id" = 5 LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Create (0.7ms)[0m  [1m[32mINSERT INTO "project_services" ("completed_at", "created_at", "position", "project_id", "service_type_id", "started_at", "status", "updated_at") VALUES ('2026-03-29 16:48:56.202535', '2026-04-22 16:48:56.231117', 1, 3, 5, '2026-03-23 16:48:56.202526', 2, '2026-04-22 16:48:56.231117') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 3 AND "project_services"."service_type_id" = 6 LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Create (1.3ms)[0m  [1m[32mINSERT INTO "project_services" ("completed_at", "created_at", "position", "project_id", "service_type_id", "started_at", "status", "updated_at") VALUES ('2026-04-02 16:48:56.202553', '2026-04-22 16:48:56.233959', 2, 3, 6, '2026-03-30 16:48:56.202544', 2, '2026-04-22 16:48:56.233959') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+Started GET "/projects" for 127.0.0.1 at 2026-04-22 12:54:13 -0400
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PartnerInterviewApp'*/[0m
+Processing by PagesController#home as HTML
+  Parameters: {"path" => "projects"}
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.5ms | GC: 0.0ms)
+Completed 200 OK in 36ms (Views: 17.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/projects" for 127.0.0.1 at 2026-04-22 12:54:13 -0400
+Processing by Api::ProjectsController#index as JSON
+  Parameters: {"project" => {}}
+  [1m[36mProject Load (0.5ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."created_at" DESC /*action='index',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:6:in 'Api::ProjectsController#index'
+Completed 200 OK in 12ms (Views: 0.5ms | ActiveRecord: 2.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/favicon.ico" for 127.0.0.1 at 2026-04-22 12:54:14 -0400
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started GET "/api/projects/3" for 127.0.0.1 at 2026-04-22 12:54:20 -0400
+Started GET "/favicon.ico" for 127.0.0.1 at 2026-04-22 12:54:20 -0400
+Processing by Api::ProjectsController#show as JSON
+  Parameters: {"id" => "3", "project" => {}}
+  [1m[36mProject Load (1.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 3 LIMIT 1 /*action='show',application='PartnerInterviewApp',controller='projects'*/[0m
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+  ↳ app/controllers/api/projects_controller.rb:10:in 'Api::ProjectsController#show'
+  [1m[36mProjectService Load (0.4ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 3 ORDER BY "project_services"."position" ASC, "project_services"."id" ASC /*action='show',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:14:in 'Enumerable#map'
+  [1m[36mServiceType Load (0.4ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."id" IN (5, 6) /*action='show',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:14:in 'Enumerable#map'
+Completed 200 OK in 48ms (Views: 1.1ms | ActiveRecord: 2.4ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/projects/3/report_preview" for 127.0.0.1 at 2026-04-22 12:54:36 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project: {{project.name}}\nClient: {{project.client_name}}\nService status: {{service.status}}", "project_service_id" => 5, "id" => "3", "project" => {}}
+  [1m[36mProject Load (2.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 3 LIMIT 1 /*action='report_preview',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:27:in 'Api::ProjectsController#report_preview'
+  [1m[36mProjectService Load (0.4ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 3 AND "project_services"."id" = 5 LIMIT 1 /*action='report_preview',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:56:in 'Api::ProjectsController#report_preview'
+Completed 200 OK in 29ms (Views: 0.9ms | ActiveRecord: 2.4ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/projects/3/report_preview" for 127.0.0.1 at 2026-04-22 12:54:43 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project: {{project.name}}\nClient: {{project.client_name}}\nService status: {{service.status}}", "project_service_id" => 5, "id" => "3", "project" => {}}
+  [1m[36mProject Load (0.2ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 3 LIMIT 1 /*action='report_preview',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:27:in 'Api::ProjectsController#report_preview'
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 3 AND "project_services"."id" = 5 LIMIT 1 /*action='report_preview',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:56:in 'Api::ProjectsController#report_preview'
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.2ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/projects/3/report_preview" for 127.0.0.1 at 2026-04-22 12:54:51 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project: {{project.name}}\nClient: {{project.client_name}}\nService status: {{service.status}}", "project_service_id" => 6, "id" => "3", "project" => {}}
+  [1m[36mProject Load (0.4ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 3 LIMIT 1 /*action='report_preview',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:27:in 'Api::ProjectsController#report_preview'
+  [1m[36mProjectService Load (0.3ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 3 AND "project_services"."id" = 6 LIMIT 1 /*action='report_preview',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:56:in 'Api::ProjectsController#report_preview'
+Completed 200 OK in 10ms (Views: 0.7ms | ActiveRecord: 0.8ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/projects/3/report_preview" for 127.0.0.1 at 2026-04-22 12:54:52 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project: {{project.name}}\nClient: {{project.client_name}}\nService status: {{service.status}}", "project_service_id" => 6, "id" => "3", "project" => {}}
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 3 LIMIT 1 /*action='report_preview',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:27:in 'Api::ProjectsController#report_preview'
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 3 AND "project_services"."id" = 6 LIMIT 1 /*action='report_preview',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:56:in 'Api::ProjectsController#report_preview'
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.2ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/projects/3/report_preview" for 127.0.0.1 at 2026-04-22 12:54:54 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project: {{project.name}}\nClient: {{project.client_name}}\nService status: {{service.status}}", "project_service_id" => 5, "id" => "3", "project" => {}}
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 3 LIMIT 1 /*action='report_preview',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:27:in 'Api::ProjectsController#report_preview'
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 3 AND "project_services"."id" = 5 LIMIT 1 /*action='report_preview',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:56:in 'Api::ProjectsController#report_preview'
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.2ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/projects/3/report_preview" for 127.0.0.1 at 2026-04-22 12:54:55 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project: {{project.name}}\nClient: {{project.client_name}}\nService status: {{service.status}}", "project_service_id" => 5, "id" => "3", "project" => {}}
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 3 LIMIT 1 /*action='report_preview',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:27:in 'Api::ProjectsController#report_preview'
+  [1m[36mProjectService Load (0.0ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 3 AND "project_services"."id" = 5 LIMIT 1 /*action='report_preview',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:56:in 'Api::ProjectsController#report_preview'
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.1ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/projects/3" for 127.0.0.1 at 2026-04-22 13:51:17 -0400
+Processing by PagesController#home as HTML
+  Parameters: {"path" => "projects/3"}
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 1.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 39.9ms | GC: 0.0ms)
+Completed 200 OK in 87ms (Views: 69.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/projects/3" for 127.0.0.1 at 2026-04-22 13:51:18 -0400
+Processing by Api::ProjectsController#show as JSON
+  Parameters: {"id" => "3", "project" => {}}
+  [1m[36mProject Load (21.4ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 3 LIMIT 1 /*action='show',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:10:in 'Api::ProjectsController#show'
+  [1m[36mProjectService Load (1.2ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 3 ORDER BY "project_services"."position" ASC, "project_services"."id" ASC /*action='show',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:14:in 'Enumerable#map'
+  [1m[36mServiceType Load (0.2ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."id" IN (5, 6) /*action='show',application='PartnerInterviewApp',controller='projects'*/[0m
+  ↳ app/controllers/api/projects_controller.rb:14:in 'Enumerable#map'
+Completed 200 OK in 136ms (Views: 50.8ms | ActiveRecord: 22.8ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/favicon.ico" for 127.0.0.1 at 2026-04-22 13:51:18 -0400
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE IF EXISTS "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "projects" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "projects" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "client_name" varchar NOT NULL, "created_at" datetime(6) NOT NULL, "name" varchar NOT NULL, "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "service_types" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "service_types" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "active" boolean DEFAULT TRUE NOT NULL, "code" varchar NOT NULL, "created_at" datetime(6) NOT NULL, "description" text, "name" varchar NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_service_types_on_code" ON "service_types" ("code") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aproject_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_service_type_id" ON "aproject_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_project_id" ON "aproject_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[32mINSERT INTO "aproject_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_915b209426"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "project_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aproject_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_service_type_id" ON "aproject_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_project_id" ON "aproject_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "aproject_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_915b209426"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+, CONSTRAINT "fk_rails_cbf8dca76b"
+FOREIGN KEY ("service_type_id")
+  REFERENCES "service_types" ("id")
+) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "project_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20260407100000) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-04-22 18:14:23.547725', '2026-04-22 18:14:23.547727') RETURNING "key" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', 'bfd51b7ec156f0c4d438b6d52c4d1a4388582acc', '2026-04-22 18:14:23.551134', '2026-04-22 18:14:23.551135') RETURNING "key" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "projects" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "projects" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "client_name" varchar NOT NULL, "created_at" datetime(6) NOT NULL, "name" varchar NOT NULL, "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "service_types" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "service_types" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "active" boolean DEFAULT TRUE NOT NULL, "code" varchar NOT NULL, "created_at" datetime(6) NOT NULL, "description" text, "name" varchar NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_service_types_on_code" ON "service_types" ("code") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aproject_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_service_type_id" ON "aproject_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_project_id" ON "aproject_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "aproject_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_915b209426"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "project_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aproject_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_service_type_id" ON "aproject_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aproject_services_on_project_id" ON "aproject_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "aproject_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "project_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "position" integer DEFAULT 0 NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "started_at" datetime(6), "status" integer DEFAULT 0 NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_915b209426"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+, CONSTRAINT "fk_rails_cbf8dca76b"
+FOREIGN KEY ("service_type_id")
+  REFERENCES "service_types" ("id")
+) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id") /*application='PartnerInterviewApp'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "project_services" ("id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at")
+                     SELECT "id","completed_at","created_at","position","project_id","service_type_id","started_at","status","updated_at" FROM "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aproject_services" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (7.7ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20260407100000) /*application='PartnerInterviewApp'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-04-22 18:14:23.608846', '2026-04-22 18:14:23.608847') RETURNING "key" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Update (0.0ms)[0m  [1m[33mUPDATE "ar_internal_metadata" SET "value" = 'test', "updated_at" = '2026-04-22 18:14:23.610025' WHERE "ar_internal_metadata"."key" = 'environment' /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (3.5ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', 'bfd51b7ec156f0c4d438b6d52c4d1a4388582acc', '2026-04-22 18:14:23.610978', '2026-04-22 18:14:23.610979') RETURNING "key" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Load (0.1ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."code" = 'PHASE_I_ESA' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Create (0.8ms)[0m  [1m[32mINSERT INTO "service_types" ("active", "code", "created_at", "description", "name", "updated_at") VALUES (TRUE, 'PHASE_I_ESA', '2026-04-22 18:14:23.650680', 'Initial environmental site assessment.', 'Phase I ESA', '2026-04-22 18:14:23.650680') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Load (0.0ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."code" = 'DEBT_PCA' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Create (0.6ms)[0m  [1m[32mINSERT INTO "service_types" ("active", "code", "created_at", "description", "name", "updated_at") VALUES (TRUE, 'DEBT_PCA', '2026-04-22 18:14:23.653814', 'Property condition assessment for debt underwriting.', 'Debt PCA', '2026-04-22 18:14:23.653814') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Load (0.0ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."code" = 'RADON_SCREENING' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Create (0.6ms)[0m  [1m[32mINSERT INTO "service_types" ("active", "code", "created_at", "description", "name", "updated_at") VALUES (TRUE, 'RADON_SCREENING', '2026-04-22 18:14:23.656119', 'Baseline radon testing and reporting.', 'Radon Screening', '2026-04-22 18:14:23.656119') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Load (0.0ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."code" = 'ENERGY_SURVEY' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Create (0.7ms)[0m  [1m[32mINSERT INTO "service_types" ("active", "code", "created_at", "description", "name", "updated_at") VALUES (TRUE, 'ENERGY_SURVEY', '2026-04-22 18:14:23.658392', 'Energy usage and efficiency review.', 'Energy Survey', '2026-04-22 18:14:23.658392') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Load (0.0ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."code" = 'LEAD_PAINT_REVIEW' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Create (0.7ms)[0m  [1m[32mINSERT INTO "service_types" ("active", "code", "created_at", "description", "name", "updated_at") VALUES (TRUE, 'LEAD_PAINT_REVIEW', '2026-04-22 18:14:23.660779', 'Lead paint records review and visual screening.', 'Lead Paint Review', '2026-04-22 18:14:23.660779') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Load (0.0ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."code" = 'MOLD_RISK_ASSESSMENT' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mServiceType Create (0.6ms)[0m  [1m[32mINSERT INTO "service_types" ("active", "code", "created_at", "description", "name", "updated_at") VALUES (TRUE, 'MOLD_RISK_ASSESSMENT', '2026-04-22 18:14:23.663888', 'Moisture and mold risk assessment.', 'Mold Risk Assessment', '2026-04-22 18:14:23.663888') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."name" = 'Maple Grove Apartments Due Diligence' AND "projects"."client_name" = 'Acme Capital Partners' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProject Create (0.7ms)[0m  [1m[32mINSERT INTO "projects" ("client_name", "created_at", "name", "status", "updated_at") VALUES ('Acme Capital Partners', '2026-04-22 18:14:23.669808', 'Maple Grove Apartments Due Diligence', 1, '2026-04-22 18:14:23.669808') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."name" = 'Riverfront Office Acquisition Review' AND "projects"."client_name" = 'North Peak Lending' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProject Create (0.6ms)[0m  [1m[32mINSERT INTO "projects" ("client_name", "created_at", "name", "status", "updated_at") VALUES ('North Peak Lending', '2026-04-22 18:14:23.672282', 'Riverfront Office Acquisition Review', 0, '2026-04-22 18:14:23.672282') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."name" = 'Pine Ridge Portfolio Compliance Closeout' AND "projects"."client_name" = 'Summit Housing Group' LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProject Create (0.7ms)[0m  [1m[32mINSERT INTO "projects" ("client_name", "created_at", "name", "status", "updated_at") VALUES ('Summit Housing Group', '2026-04-22 18:14:23.678839', 'Pine Ridge Portfolio Compliance Closeout', 2, '2026-04-22 18:14:23.678839') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Load (0.2ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 1 AND "project_services"."service_type_id" = 1 LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Create (1.2ms)[0m  [1m[32mINSERT INTO "project_services" ("completed_at", "created_at", "position", "project_id", "service_type_id", "started_at", "status", "updated_at") VALUES ('2026-04-15 18:14:23.680732', '2026-04-22 18:14:23.700557', 1, 1, 1, '2026-04-08 18:14:23.680668', 2, '2026-04-22 18:14:23.700557') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Load (1.5ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 1 AND "project_services"."service_type_id" = 2 LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Create (0.8ms)[0m  [1m[32mINSERT INTO "project_services" ("completed_at", "created_at", "position", "project_id", "service_type_id", "started_at", "status", "updated_at") VALUES (NULL, '2026-04-22 18:14:23.705752', 2, 1, 2, '2026-04-19 18:14:23.680750', 1, '2026-04-22 18:14:23.705752') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 1 AND "project_services"."service_type_id" = 3 LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Create (0.7ms)[0m  [1m[32mINSERT INTO "project_services" ("completed_at", "created_at", "position", "project_id", "service_type_id", "started_at", "status", "updated_at") VALUES (NULL, '2026-04-22 18:14:23.708954', 3, 1, 3, NULL, 0, '2026-04-22 18:14:23.708954') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 2 AND "project_services"."service_type_id" = 4 LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Create (0.6ms)[0m  [1m[32mINSERT INTO "project_services" ("completed_at", "created_at", "position", "project_id", "service_type_id", "started_at", "status", "updated_at") VALUES (NULL, '2026-04-22 18:14:23.712175', 1, 2, 4, '2026-04-21 18:14:23.680762', 1, '2026-04-22 18:14:23.712175') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 3 AND "project_services"."service_type_id" = 5 LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Create (1.8ms)[0m  [1m[32mINSERT INTO "project_services" ("completed_at", "created_at", "position", "project_id", "service_type_id", "started_at", "status", "updated_at") VALUES ('2026-03-29 18:14:23.680782', '2026-04-22 18:14:23.714934', 1, 3, 5, '2026-03-23 18:14:23.680773', 2, '2026-04-22 18:14:23.714934') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = 3 AND "project_services"."service_type_id" = 6 LIMIT 1 /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PartnerInterviewApp'*/[0m
+  [1m[36mProjectService Create (0.7ms)[0m  [1m[32mINSERT INTO "project_services" ("completed_at", "created_at", "position", "project_id", "service_type_id", "started_at", "status", "updated_at") VALUES ('2026-04-02 18:14:23.680800', '2026-04-22 18:14:23.719200', 2, 3, 6, '2026-03-30 18:14:23.680792', 2, '2026-04-22 18:14:23.719200') RETURNING "id" /*application='PartnerInterviewApp'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PartnerInterviewApp'*/[0m

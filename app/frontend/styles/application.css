@@ -1,0 +1,17 @@
+:root {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #f2f9f6, #dceef0);
+  color: #10343b;
+}
+
+a {
+  color: #0f4e59;
+}
+
+* {
+  box-sizing: border-box;
+}

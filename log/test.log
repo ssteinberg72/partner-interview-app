@@ -1,0 +1,362 @@
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (1.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'test', '2026-04-22 16:46:36.588652', '2026-04-22 16:46:36.588653') RETURNING "key"[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Migrating to CreateProjectsServiceTypesAndProjectServices (20260407100000)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.6ms)[0m  [1m[35mCREATE TABLE "projects" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar NOT NULL, "client_name" varchar NOT NULL, "status" integer DEFAULT 0 NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "service_types" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar NOT NULL, "code" varchar NOT NULL, "description" text, "active" boolean DEFAULT TRUE NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_service_types_on_code" ON "service_types" ("code")[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "project_services" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "project_id" integer NOT NULL, "service_type_id" integer NOT NULL, "status" integer DEFAULT 0 NOT NULL, "position" integer DEFAULT 0 NOT NULL, "started_at" datetime(6), "completed_at" datetime(6), "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_915b209426"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+, CONSTRAINT "fk_rails_cbf8dca76b"
+FOREIGN KEY ("service_type_id")
+  REFERENCES "service_types" ("id")
+)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_project_id" ON "project_services" ("project_id")[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_project_services_on_service_type_id" ON "project_services" ("service_type_id")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260407100000') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.7ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Q2 Security Review"], ["client_name", "Acme Co"], ["status", 0], ["created_at", "2026-04-22 16:46:43.137781"], ["updated_at", "2026-04-22 16:46:43.137781"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/projects" for 127.0.0.1 at 2026-04-22 12:46:43 -0400
+Processing by Api::ProjectsController#index as HTML
+  [1m[36mProject Load (0.3ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."created_at" DESC[0m
+Completed 200 OK in 28ms (Views: 0.5ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.2ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Q2 Security Review"], ["client_name", "Acme Co"], ["status", 0], ["created_at", "2026-04-22 16:46:43.206578"], ["updated_at", "2026-04-22 16:46:43.206578"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.1ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Backup Review"], ["code", "backup_review"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:46:43.207364"], ["updated_at", "2026-04-22 16:46:43.207364"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.2ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 1], ["service_type_id", 1], ["status", 0], ["position", 1], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:46:43.209412"], ["updated_at", "2026-04-22 16:46:43.209412"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/projects/1" for 127.0.0.1 at 2026-04-22 12:46:43 -0400
+Processing by Api::ProjectsController#show as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = ? ORDER BY "project_services"."position" ASC, "project_services"."id" ASC[0m  [["project_id", 1]]
+  [1m[36mServiceType Load (0.1ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."id" = ?[0m  [["id", 1]]
+Completed 200 OK in 16ms (Views: 0.1ms | ActiveRecord: 0.3ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.3ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Q2 Security Review"], ["client_name", "Acme Co"], ["status", 0], ["created_at", "2026-04-22 16:46:43.228487"], ["updated_at", "2026-04-22 16:46:43.228487"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.1ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Service Type 2"], ["code", "SERVICE_2"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:46:43.229398"], ["updated_at", "2026-04-22 16:46:43.229398"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.1ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 1], ["service_type_id", 1], ["status", 2], ["position", 0], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:46:43.229876"], ["updated_at", "2026-04-22 16:46:43.229876"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mProjectService Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "project_services"[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:46:43 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project {{project.name}} for {{project.client_name}} is {{service.status}}.", "project_service_id" => 1, "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = ? AND "project_services"."id" = ? LIMIT ?[0m  [["project_id", 1], ["id", 1], ["LIMIT", 1]]
+Completed 500 Internal Server Error in 1ms (ActiveRecord: 0.1ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 1"], ["client_name", "Client 1"], ["status", 0], ["created_at", "2026-04-22 16:46:43.235473"], ["updated_at", "2026-04-22 16:46:43.235473"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.1ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Service Type 3"], ["code", "SERVICE_3"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:46:43.236122"], ["updated_at", "2026-04-22 16:46:43.236122"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.1ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 1], ["service_type_id", 1], ["status", 0], ["position", 0], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:46:43.236606"], ["updated_at", "2026-04-22 16:46:43.236606"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:46:43 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "", "project_service_id" => 1, "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+rescue_from handled ActionController::ParameterMissing (param is missing or the value is empty or invalid: template) - /usr/local/lib/ruby/gems/3.4.0/gems/actionpack-8.1.3/lib/action_controller/metal/strong_parameters.rb:525:in 'ActionController::Parameters#require'
+Completed 400 Bad Request in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.2ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 2"], ["client_name", "Client 2"], ["status", 0], ["created_at", "2026-04-22 16:46:43.256842"], ["updated_at", "2026-04-22 16:46:43.256842"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.1ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Service Type 4"], ["code", "SERVICE_4"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:46:43.257661"], ["updated_at", "2026-04-22 16:46:43.257661"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.1ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 1], ["service_type_id", 1], ["status", 0], ["position", 0], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:46:43.258088"], ["updated_at", "2026-04-22 16:46:43.258088"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:46:43 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => {"body" => "not allowed"}, "project_service_id" => 1, "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+Completed 400 Bad Request in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 3"], ["client_name", "Client 3"], ["status", 0], ["created_at", "2026-04-22 16:46:43.260028"], ["updated_at", "2026-04-22 16:46:43.260028"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:46:43 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project {{project.name}}", "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+Completed 400 Bad Request in 0ms (Views: 0.1ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.2ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 4"], ["client_name", "Client 4"], ["status", 0], ["created_at", "2026-04-22 16:46:43.262866"], ["updated_at", "2026-04-22 16:46:43.262866"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 5"], ["client_name", "Client 5"], ["status", 0], ["created_at", "2026-04-22 16:46:43.263540"], ["updated_at", "2026-04-22 16:46:43.263540"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.1ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Service Type 5"], ["code", "SERVICE_5"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:46:43.264138"], ["updated_at", "2026-04-22 16:46:43.264138"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.1ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 2], ["service_type_id", 1], ["status", 0], ["position", 0], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:46:43.264659"], ["updated_at", "2026-04-22 16:46:43.264659"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:46:43 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project {{project.name}}", "project_service_id" => 1, "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mProjectService Load (0.0ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = ? AND "project_services"."id" = ? LIMIT ?[0m  [["project_id", 1], ["id", 1], ["LIMIT", 1]]
+Completed 400 Bad Request in 1ms (Views: 0.0ms | ActiveRecord: 0.1ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.7ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Q2 Security Review"], ["client_name", "Acme Co"], ["status", 0], ["created_at", "2026-04-22 16:46:57.286787"], ["updated_at", "2026-04-22 16:46:57.286787"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/projects" for 127.0.0.1 at 2026-04-22 12:46:57 -0400
+Processing by Api::ProjectsController#index as HTML
+  [1m[36mProject Load (0.4ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."created_at" DESC[0m
+Completed 200 OK in 11ms (Views: 0.6ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.2ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Q2 Security Review"], ["client_name", "Acme Co"], ["status", 0], ["created_at", "2026-04-22 16:46:57.322040"], ["updated_at", "2026-04-22 16:46:57.322040"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.4ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Backup Review"], ["code", "backup_review"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:46:57.323038"], ["updated_at", "2026-04-22 16:46:57.323038"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.2ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 1], ["service_type_id", 1], ["status", 0], ["position", 1], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:46:57.324528"], ["updated_at", "2026-04-22 16:46:57.324528"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/projects/1" for 127.0.0.1 at 2026-04-22 12:46:57 -0400
+Processing by Api::ProjectsController#show as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = ? ORDER BY "project_services"."position" ASC, "project_services"."id" ASC[0m  [["project_id", 1]]
+  [1m[36mServiceType Load (0.1ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."id" = ?[0m  [["id", 1]]
+Completed 200 OK in 7ms (Views: 0.1ms | ActiveRecord: 0.2ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.2ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Q2 Security Review"], ["client_name", "Acme Co"], ["status", 0], ["created_at", "2026-04-22 16:46:57.333982"], ["updated_at", "2026-04-22 16:46:57.333982"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.1ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Service Type 2"], ["code", "SERVICE_2"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:46:57.334711"], ["updated_at", "2026-04-22 16:46:57.334711"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.2ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 1], ["service_type_id", 1], ["status", 2], ["position", 0], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:46:57.335182"], ["updated_at", "2026-04-22 16:46:57.335182"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mProjectService Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "project_services"[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:46:57 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project {{project.name}} for {{project.client_name}} is {{service.status}}.", "project_service_id" => 1, "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mProjectService Load (0.1ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = ? AND "project_services"."id" = ? LIMIT ?[0m  [["project_id", 1], ["id", 1], ["LIMIT", 1]]
+Completed 500 Internal Server Error in 1ms (ActiveRecord: 0.1ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 1"], ["client_name", "Client 1"], ["status", 0], ["created_at", "2026-04-22 16:46:57.338847"], ["updated_at", "2026-04-22 16:46:57.338847"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.1ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Service Type 3"], ["code", "SERVICE_3"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:46:57.339368"], ["updated_at", "2026-04-22 16:46:57.339368"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.1ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 1], ["service_type_id", 1], ["status", 0], ["position", 0], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:46:57.339811"], ["updated_at", "2026-04-22 16:46:57.339811"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:46:57 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "", "project_service_id" => 1, "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+Completed 400 Bad Request in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 2"], ["client_name", "Client 2"], ["status", 0], ["created_at", "2026-04-22 16:46:57.342007"], ["updated_at", "2026-04-22 16:46:57.342007"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.1ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Service Type 4"], ["code", "SERVICE_4"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:46:57.342604"], ["updated_at", "2026-04-22 16:46:57.342604"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.1ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 1], ["service_type_id", 1], ["status", 0], ["position", 0], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:46:57.343022"], ["updated_at", "2026-04-22 16:46:57.343022"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:46:57 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => {"body" => "not allowed"}, "project_service_id" => 1, "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+Completed 400 Bad Request in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 3"], ["client_name", "Client 3"], ["status", 0], ["created_at", "2026-04-22 16:46:57.344497"], ["updated_at", "2026-04-22 16:46:57.344497"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:46:57 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project {{project.name}}", "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+Completed 400 Bad Request in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 4"], ["client_name", "Client 4"], ["status", 0], ["created_at", "2026-04-22 16:46:57.345850"], ["updated_at", "2026-04-22 16:46:57.345850"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 5"], ["client_name", "Client 5"], ["status", 0], ["created_at", "2026-04-22 16:46:57.346230"], ["updated_at", "2026-04-22 16:46:57.346230"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.1ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Service Type 5"], ["code", "SERVICE_5"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:46:57.346682"], ["updated_at", "2026-04-22 16:46:57.346682"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.1ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 2], ["service_type_id", 1], ["status", 0], ["position", 0], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:46:57.347064"], ["updated_at", "2026-04-22 16:46:57.347064"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:46:57 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project {{project.name}}", "project_service_id" => 1, "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mProjectService Load (0.0ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = ? AND "project_services"."id" = ? LIMIT ?[0m  [["project_id", 1], ["id", 1], ["LIMIT", 1]]
+Completed 400 Bad Request in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.5ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.9ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Q2 Security Review"], ["client_name", "Acme Co"], ["status", 0], ["created_at", "2026-04-22 16:47:07.849972"], ["updated_at", "2026-04-22 16:47:07.849972"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/projects" for 127.0.0.1 at 2026-04-22 12:47:07 -0400
+Processing by Api::ProjectsController#index as HTML
+  [1m[36mProject Load (0.5ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."created_at" DESC[0m
+Completed 200 OK in 11ms (Views: 0.6ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.2ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Q2 Security Review"], ["client_name", "Acme Co"], ["status", 0], ["created_at", "2026-04-22 16:47:07.883322"], ["updated_at", "2026-04-22 16:47:07.883322"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.3ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Backup Review"], ["code", "backup_review"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:47:07.884141"], ["updated_at", "2026-04-22 16:47:07.884141"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.2ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 1], ["service_type_id", 1], ["status", 0], ["position", 1], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:47:07.885679"], ["updated_at", "2026-04-22 16:47:07.885679"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/projects/1" for 127.0.0.1 at 2026-04-22 12:47:07 -0400
+Processing by Api::ProjectsController#show as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mProjectService Load (0.2ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = ? ORDER BY "project_services"."position" ASC, "project_services"."id" ASC[0m  [["project_id", 1]]
+  [1m[36mServiceType Load (0.0ms)[0m  [1m[34mSELECT "service_types".* FROM "service_types" WHERE "service_types"."id" = ?[0m  [["id", 1]]
+Completed 200 OK in 6ms (Views: 0.1ms | ActiveRecord: 0.3ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.2ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Q2 Security Review"], ["client_name", "Acme Co"], ["status", 0], ["created_at", "2026-04-22 16:47:07.893928"], ["updated_at", "2026-04-22 16:47:07.893928"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.1ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Service Type 2"], ["code", "SERVICE_2"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:47:07.894625"], ["updated_at", "2026-04-22 16:47:07.894625"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.1ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 1], ["service_type_id", 1], ["status", 2], ["position", 0], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:47:07.895104"], ["updated_at", "2026-04-22 16:47:07.895104"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mProjectService Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "project_services"[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:47:07 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project {{project.name}} for {{project.client_name}} is {{service.status}}.", "project_service_id" => 1, "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mProjectService Load (0.0ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = ? AND "project_services"."id" = ? LIMIT ?[0m  [["project_id", 1], ["id", 1], ["LIMIT", 1]]
+Completed 200 OK in 1ms (Views: 0.0ms | ActiveRecord: 0.1ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mProjectService Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "project_services"[0m
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mProjectService Load (0.0ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 1"], ["client_name", "Client 1"], ["status", 0], ["created_at", "2026-04-22 16:47:07.899079"], ["updated_at", "2026-04-22 16:47:07.899079"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.1ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Service Type 3"], ["code", "SERVICE_3"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:47:07.899625"], ["updated_at", "2026-04-22 16:47:07.899625"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.1ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 1], ["service_type_id", 1], ["status", 0], ["position", 0], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:47:07.900035"], ["updated_at", "2026-04-22 16:47:07.900035"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:47:07 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "", "project_service_id" => 1, "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+Completed 400 Bad Request in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 2"], ["client_name", "Client 2"], ["status", 0], ["created_at", "2026-04-22 16:47:07.901850"], ["updated_at", "2026-04-22 16:47:07.901850"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.1ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Service Type 4"], ["code", "SERVICE_4"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:47:07.902412"], ["updated_at", "2026-04-22 16:47:07.902412"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.1ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 1], ["service_type_id", 1], ["status", 0], ["position", 0], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:47:07.902800"], ["updated_at", "2026-04-22 16:47:07.902800"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:47:07 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => {"body" => "not allowed"}, "project_service_id" => 1, "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+Completed 400 Bad Request in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 3"], ["client_name", "Client 3"], ["status", 0], ["created_at", "2026-04-22 16:47:07.904370"], ["updated_at", "2026-04-22 16:47:07.904370"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:47:07 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project {{project.name}}", "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+Completed 400 Bad Request in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 4"], ["client_name", "Client 4"], ["status", 0], ["created_at", "2026-04-22 16:47:07.905780"], ["updated_at", "2026-04-22 16:47:07.905780"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "client_name", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Project 5"], ["client_name", "Client 5"], ["status", 0], ["created_at", "2026-04-22 16:47:07.906222"], ["updated_at", "2026-04-22 16:47:07.906222"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mServiceType Create (0.1ms)[0m  [1m[32mINSERT INTO "service_types" ("name", "code", "description", "active", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["name", "Service Type 5"], ["code", "SERVICE_5"], ["description", "Service description"], ["active", 1], ["created_at", "2026-04-22 16:47:07.906721"], ["updated_at", "2026-04-22 16:47:07.906721"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProjectService Create (0.1ms)[0m  [1m[32mINSERT INTO "project_services" ("project_id", "service_type_id", "status", "position", "started_at", "completed_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["project_id", 2], ["service_type_id", 1], ["status", 0], ["position", 0], ["started_at", nil], ["completed_at", nil], ["created_at", "2026-04-22 16:47:07.907106"], ["updated_at", "2026-04-22 16:47:07.907106"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/projects/1/report_preview" for 127.0.0.1 at 2026-04-22 12:47:07 -0400
+Processing by Api::ProjectsController#report_preview as JSON
+  Parameters: {"template" => "Project {{project.name}}", "project_service_id" => 1, "id" => "1", "project" => {}}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mProjectService Load (0.0ms)[0m  [1m[34mSELECT "project_services".* FROM "project_services" WHERE "project_services"."project_id" = ? AND "project_services"."id" = ? LIMIT ?[0m  [["project_id", 1], ["id", 1], ["LIMIT", 1]]
+Completed 400 Bad Request in 1ms (Views: 0.0ms | ActiveRecord: 0.1ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m

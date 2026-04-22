@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+PASS_COUNT=0
+FAIL_COUNT=0
+
+run_check() {
+  local name="$1"
+  local cmd="$2"
+
+  echo
+  echo "==> ${name}"
+  echo "    ${cmd}"
+
+  if bash -lc "$cmd"; then
+    echo "PASS: ${name}"
+    PASS_COUNT=$((PASS_COUNT + 1))
+  else
+    echo "FAIL: ${name}"
+    FAIL_COUNT=$((FAIL_COUNT + 1))
+  fi
+}
+
+run_check "RSpec" "bundle exec rspec"
+run_check "Frontend tests (Vitest)" "npm run test:frontend"
+run_check "Ruby lint (RuboCop)" "bundle exec rubocop"
+run_check "Frontend lint (ESLint)" "npm run lint:frontend"
+run_check "Frontend typecheck (TypeScript)" "npm run typecheck:frontend"
+
+echo
+echo "Summary: PASS=${PASS_COUNT} FAIL=${FAIL_COUNT}"
+
+if [ "$FAIL_COUNT" -gt 0 ]; then
+  exit 1
+fi
