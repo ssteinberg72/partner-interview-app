@@ -41,7 +41,7 @@ async function previewForService(service: ProjectService) {
     project_service_id: service.id,
   })
 
-  previewContent.value = response?.rendered_text || ''
+  previewContent.value = response || ''
 }
 
 onMounted(() => {

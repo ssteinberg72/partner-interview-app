@@ -63,13 +63,13 @@ module Api
         )
       end
 
-      render json: {
-        rendered_text: ReportRenderer.call(
-          project: project,
-          service: service,
-          template: template
-        )
-      }
+      rendered_text = ReportRenderer.call(
+        project: project,
+        service: service,
+        template: template
+      )
+
+      render plain: rendered_text, content_type: 'text/plain'
     end
 
     private

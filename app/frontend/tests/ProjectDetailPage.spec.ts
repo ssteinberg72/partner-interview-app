@@ -50,9 +50,9 @@ describe('ProjectDetailPage', () => {
         },
       ],
     })
-    previewProjectReport.mockResolvedValue({
-      rendered_text: 'Project: Q2 Security Review\nClient: Acme Co\nService status: completed',
-    })
+    previewProjectReport.mockResolvedValue(
+      'Project: Q2 Security Review\nClient: Acme Co\nService status: completed'
+    )
 
     const wrapper = mount(ProjectDetailPage, {
       global: {

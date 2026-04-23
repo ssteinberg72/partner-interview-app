@@ -13,5 +13,5 @@ export function previewProjectReport(
   projectId: string | number,
   payload: { template: string; project_service_id: number }
 ) {
-  return apiClient.post<{ rendered_text: string }>(`/api/projects/${projectId}/report_preview`, payload)
+  return apiClient.post<string>(`/api/projects/${projectId}/report_preview`, payload)
 }
