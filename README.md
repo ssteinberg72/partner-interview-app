@@ -147,7 +147,7 @@ npm run typecheck:frontend
 ## Report Preview Notes
 
 - API contract: `POST /api/projects/:id/report_preview` with JSON `{ "template": "...", "project_service_id": 123 }`
-- Response shape: `{ "rendered_text": "..." }`
+- Response shape: raw plain text (`text/plain`) containing the rendered output only
 - Boundary choice: the controller validates request input, project ownership, and shared API error semantics; `ReportRenderer` owns token replacement so preview rendering stays reusable and testable outside HTTP.
 - Guardrails: unsupported tokens resolve to an empty string instead of raising, which keeps draft previews resilient while still limiting rendering to known tokens.
 - Deferred on purpose: richer template syntax, token authorization beyond the static whitelist, and any caching or compiled-template optimization until preview volume or template complexity justifies it.
